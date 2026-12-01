@@ -48,7 +48,7 @@ def home():
             task_id = int(request.form.get("toggle_index"))
             toggle_task_in_db(task_id)
     tasks = get_all_tasks()
-    return render_template("index.html", name="Артас", tasks=tasks)
+    return render_template("index.html", name="Данилка", tasks=tasks)
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000, debug=True)

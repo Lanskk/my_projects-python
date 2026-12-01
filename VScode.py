@@ -1913,3 +1913,63 @@ from math import sqrt
 print(sqrt(25)) 
 #импорт конкретной функции, тут мы вызываем функцию напрямую, без точки
 
+@bot.callback_query_handler(func= lambda call: True)
+def callcak_inline(call):
+    bot.answer_callback_query(call.id)
+    
+    if call.data == 'Pedicure':
+        inf = bot.send_message(call.info.chat.id, 'Отлично! Введите ваще имя:')
+        
+        bot.register_next_step_handler(inf, get_name )
+def get_name(info):
+    user_name = info.text()
+    inf = bot.send_message(info.chat.id, f"Отлично! {user_name}. Теперь введите ваш номер телефона:")
+    bot.register_next_step_handler(inf, get_phone, user_name)
+
+def get_phone(info):
+    user_phone = info.text()
+    bot.send_message(info.chat.id, "Теперь укажите дату записи, удобную вам:")
+    bot.register_next_step_handler(get_date, user_phone)
+    
+def get_date(info, user_name, user_phone):
+    user_date = info.text()
+    bot.send_message(info.chat.id, 'Отлично! Ожидайте. Скоро ваша заявка будет одобренна.')
+    
+    save_order[user_name, user_phone, user_date]
+    
+    admin_text = f' НОВАЯ ЗАЯВКА!!!\nИмя: {user_name}\n Номер телефона: {user_phone}\n Дата записи: {user_date}'
+    bot.send_message(ADMIN_ID, admin_text)
+
+@bot.callback_query_handler(func= lambda call: True)
+def callcak_inline(call):
+    bot.answer_callback_query(call.id)
+    
+    if call.data == 'Extension':
+        inf = bot.send_message(call.info.chat.id, 'Отлично! Введите ваще имя:')
+        
+        bot.register_next_step_handler(inf, get_name )
+def get_name(info):
+    user_name = info.text()
+    inf = bot.send_message(info.chat.id, f"Отлично! {user_name}. Теперь введите ваш номер телефона:")
+    bot.register_next_step_handler(inf, get_phone, user_name)
+
+def get_phone(info):
+    user_phone = info.text()
+    bot.send_message(info.chat.id, "Теперь укажите дату записи, удобную вам:")
+    bot.register_next_step_handler( get_date, user_phone)
+    
+def get_date(info, user_name, user_phone):
+    user_date = info.text()
+    bot.send_message(info.chat.id, 'Отлично! Ожидайте. Скоро ваша заявка будет одобренна.')
+    
+    save_order[user_name, user_phone, user_date]
+    
+    admin_text = f' НОВАЯ ЗАЯВКА!!!\nИмя: {user_name}\n Номер телефона: {user_phone}\n Дата записи: {user_date}'
+    bot.send_message(ADMIN_ID, admin_text)
+    
+@bot.callback_query_handler(func= lambda call: True)
+def callcak_inline(call):
+    bot.answer_callback_query(call.id)
+    
+    if call.data == 'Other':
+        bot.send_message(call.info.chat.id, "Вы по какому вопросу?")
