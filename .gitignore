@@ -1,6 +1,8 @@
 venv/
 __pycache__/
 *.pyc
-orders.json
-tasks.db
+db.sqlite3
 .env
+orders.json
+tasks.json
+bakery.json

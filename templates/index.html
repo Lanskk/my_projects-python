@@ -18,7 +18,7 @@
                 </span>
                 <div>
                     <form method="POST" style="display:inline;">
-                        <input type="hidden" name="toggle_index" value="{{ task.id }}">
+                       <input type="hidden" name="toggle_index" value="{{ task.id }}">
                         <button type="submit" class="btn btn-succes btn-sm">
                             {% if task.done %}вернуть{% else %}выполнить{% endif %}
                         </button> 

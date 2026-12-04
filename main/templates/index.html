@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="mb-4 text-center">Мои задачи</h1>
+
+    <!-- Форма добавления -->
+    <form method="POST" class="input-group mb-4">
+        {% csrf_token %}
+        <input type="text" name="title" class="form-control" placeholder="Введите новую задачу..." required>
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+
+    <!-- Список задач -->
+    <ul class="list-group">
+        {% for task in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span class="{% if task.is_done %}text-decoration-line-through text-muted{% endif %}">
+                    {{ task.title }}
+                </span>
+                <div>
+                    <a href="{% url 'toggle_task' task.id %}" class="btn btn-sm {% if task.is_done %}btn-secondary{% else %}btn-success{% endif %}">
+                        {% if task.is_done %}Вернуть{% else %}Выполнить{% endif %}
+                    </a>
+                    <a href="{% url 'delete_task' task.id %}" class="btn btn-sm btn-danger">Удалить</a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="list-group-item text-center text-muted">Задач пока нет!</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1056,51 +1056,51 @@
 #    print(f"Предмет: {subject}, Оценка: {grade}")
     
     
-import json
-def save_task():
-    with open("tasks.json", "w", encoding="utf-8") as file:
-        json.dump(Tasks, file, ensure_ascii=False, indent=4)
-def load_tasks():
-    global Tasks
-    try:
-        with open("tasks.json", "r", encoding="utf-8") as file:
-            Tasks = json.load(file)
+#import json
+#def save_task():
+#    with open("tasks.json", "w", encoding="utf-8") as file:
+#        json.dump(Tasks, file, ensure_ascii=False, indent=4)
+#def load_tasks():
+#    global Tasks
+#    try:
+#        with open("tasks.json", "r", encoding="utf-8") as file:
+#            Tasks = json.load(file)
 
-    except FileNotFoundError:        
-        Tasks = []
-load_tasks()
-while True:
-    print("Выберите действие: ")
-    print("1. Добавить задачу")
-    print("2. Показать все задачи:")
-    print("3. Выйти")
-    print("4. Отметить задачу выполненой")
-    choice = input("Ваш выбор: ")
-    if choice == "1":
-        title = input("Введите название задачи: ")
-        new_task = {"title": title, "done": False}
-        Tasks.append(new_task)
-        save_task()
-        print("Задача успешно добавлена!") 
-    elif choice == "2":
-        print("---ваш список задач---")
-        if len(Tasks) == 0:
-            print("Список пуст! добавьте что-нибудь")    
-        else:
-            for i, task in enumerate(Tasks):
-                print(f"{i  + 1}. задача: {task["title"]} | Выполенна: {task["done"]}")
-    elif choice == "3":
-        print("вы вышли из программы")
-        break
-    elif choice == "4":
-        task_num = int(input("Введите номер выполненой задачи: "))
-        index = task_num - 1
-        if 0 <= index < len(Tasks):
-            Tasks[index]["done"] = True
-            save_task()
-            print("Задача отмечена как выполненная!")    
-        else:
-             print("задачи с таким номером не существует!")
+#    except FileNotFoundError:        
+#        Tasks = []
+#load_tasks()
+#while True:
+#    print("Выберите действие: ")
+#    print("1. Добавить задачу")
+#    print("2. Показать все задачи:")
+#    print("3. Выйти")
+#    print("4. Отметить задачу выполненой")
+#    choice = input("Ваш выбор: ")
+#    if choice == "1":
+#        title = input("Введите название задачи: ")
+#        new_task = {"title": title, "done": False}
+#        Tasks.append(new_task)
+#        save_task()
+#        print("Задача успешно добавлена!") 
+#    elif choice == "2":
+#        print("---ваш список задач---")
+#        if len(Tasks) == 0:
+#            print("Список пуст! добавьте что-нибудь")    
+#        else:
+#            for i, task in enumerate(Tasks):
+#                print(f"{i  + 1}. задача: {task["title"]} | Выполенна: {task["done"]}")
+#   elif choice == "3":
+#        print("вы вышли из программы")
+#        break
+#    elif choice == "4":
+ #       task_num = int(input("Введите номер выполненой задачи: "))
+ #       index = task_num - 1
+ #       if 0 <= index < len(Tasks):
+ #           Tasks[index]["done"] = True
+  #          save_task()
+   #         print("Задача отмечена как выполненная!")    
+    #    else:
+    #         print("задачи с таким номером не существует!")
 
 
 
@@ -1585,391 +1585,414 @@ while True:
 
 
 
-class ShoppingCart:
-    def __init__(self):
-        self.items = [ ]
-    def add_item(self, name, price):
-        new_item = {"name": name, "price": price}
-        self.items.append(new_item)
-        print(f"Товар: {name} добавлен в корзину")
-    def get_total(self):
-        total_sum = 0
-        for item in self.items:
-            total_sum = total_sum + item["price"]
-        return total_sum
+#class ShoppingCart:
+ #   def __init__(self):
+ #       self.items = [ ]
+ #   def add_item(self, name, price):
+ #       new_item = {"name": name, "price": price}
+ #       self.items.append(new_item)
+ #       print(f"Товар: {name} добавлен в корзину")
+ #   def get_total(self):
+ #       total_sum = 0
+ #       for item in self.items:
+ #           total_sum = total_sum + item["price"]
+ #       return total_sum
         
-cart = ShoppingCart()
+#cart = ShoppingCart()
 
-cart.add_item("хлеб", 50)
-cart.add_item("молоко", 80)
-cart.add_item("сыр", 200)
+#cart.add_item("хлеб", 50)
+#cart.add_item("молоко", 80)
+#cart.add_item("сыр", 200)#
 
-total_price = cart.get_total()
-print(f"Итого к оплате: {total_price} руб")
-
-
-
-playlist = ["rock", "jazz", "pop", "rap", "blues"]
-playlist[2] = "indie"
-playlist.remove("rap")
-playlist.append("Lo-Fi")
-print(playlist[-3:])
+#total_price = cart.get_total()
+#print(f"Итого к оплате: {total_price} руб")
 
 
 
-player = {
-    "name": "Артас", "hp": 100, "inventory": [] 
-}
-player["inventory"].append("меч")
-player["hp"] = 80
-player["level"] = 2 
-print(player)
+#playlist = ["rock", "jazz", "pop", "rap", "blues"]
+#playlist[2] = "indie"
+#playlist.remove("rap")
+#playlist.append("Lo-Fi")
+#print(playlist[-3:])
 
 
-def get_discount_price(price, discount):
-    discount_amount = price * discount / 100
-    final_price = price - discount_amount
-    return round(final_price, 2)
-print(get_discount_price(1000, 20))
 
-def calculate_final_salary(base_salary, bonus_percent = 10):
-    final_prem = base_salary * bonus_percent / 100
-    total_salary = base_salary + final_prem
+#player = {
+#    "name": "Артас", "hp": 100, "inventory": [] 
+#}
+#player["inventory"].append("меч")
+#player["hp"] = 80
+#player["level"] = 2 
+#print(player)
+
+
+#def get_discount_price(price, discount):
+#    discount_amount = price * discount / 100
+#    final_price = price - discount_amount
+#    return round(final_price, 2)
+#print(get_discount_price(1000, 20))
+
+#def calculate_final_salary(base_salary, bonus_percent = 10):
+#    final_prem = base_salary * bonus_percent / 100
+#    total_salary = base_salary + final_prem
+#    
     
-    
-    return round(total_salary, 2)
-print(calculate_final_salary(50000))
-print(calculate_final_salary(50000, 20))
+#    return round(total_salary, 2)
+#print(calculate_final_salary(50000))
+#print(calculate_final_salary(50000, 20))
 
-products = [
-    {"name": "Ноутбук", "price": 50000},
-    {"name": "Мышка", "price": 1500},
-    {"name": "Монитор", "price": 20000},
-    {"name": "Коврик для мыши", "price": 500}
-]
-def get_affordable_products(products_list, max_price):
-    result = []
-    for product in products_list:
-        if product["price"] <= max_price:
-            result.append(product)
-    return result 
-cheap_items = get_affordable_products(products, 2000)
-print(cheap_items)
-employees = [
-    {"name": "Иван", "salary": 50000, "department": "IT"},
-    {"name": "Мария", "salary": 60000, "department": "IT"},
-    {"name": "Петр", "salary": 40000, "department": "HR"},
-    {"name": "Анна", "salary": 55000, "department": "IT"}
-]
-def get_average_salary(emp_list, target_dept):
-    total_salary = 0
-    count = 0
-    for emp in emp_list:
-        if emp["department"] == target_dept : # сравниваем с target_dept
-            total_salary = total_salary + emp["salary"] # прибавляем зарплату
-            count = count + 1 # считаем человека
-        
+#products = [
+#    {"name": "Ноутбук", "price": 50000},
+#    {"name": "Мышка", "price": 1500},
+#    {"name": "Монитор", "price": 20000},
+#    {"name": "Коврик для мыши", "price": 500}
+#]
+##def get_affordable_products(products_list, max_price):
+ #   result = []
+#   for product in products_list:
+ #       if product["price"] <= max_price:
+ #           result.append(product)
+ #   return result 
+#cheap_items = get_affordable_products(products, 2000)
+#print(cheap_items)
+#   {"name": "Иван", "salary": 50000, "department": "IT"},
+#    {"name": "Мария", "salary": 60000, "department": "IT"},
+#    {"name": "Петр", "salary": 40000, "department": "HR"},
+#    {"name": "Анна", "salary": 55000, "department": "IT"}
+#]
+#def get_average_salary(emp_list, target_dept):
+##    total_salary = 0
+ ##   count = 0
+#    for emp in emp_list:
+#        if emp["department"] == target_dept : # сравниваем с target_dept
+#            total_salary = total_salary + emp["salary"] # прибавляем зарплату
+#            count = count + 1 # считаем человека
+#        
 # Проверка на деление на ноль
-    if count > 0:
-        return round( total_salary / count, 2)
-    else:
-        return "Нет данных"
+#    if count > 0:
+#        return round( total_salary / count, 2)
+#    else:
+#        return "Нет данных"
 
-print(get_average_salary(employees, "IT"))  # Должно вывести 55000.0
-print(get_average_salary(employees, "HR"))  # Должно вывести 40000.0
-print(get_average_salary(employees, "Sales")) # Должно вывести "Нет данных"
-
-
+#print(get_average_salary(employees, "IT"))  # Должно вывести 55000.0
+#print(get_average_salary(employees, "HR"))  # Должно вывести 40000.0
+#print(get_average_salary(employees, "Sales")) # Должно вывести "Нет данных"
 
 
-players = [
-    {"nickname": "Shadow", "role": "Carry", "rating": 8.5},
-    {"nickname": "Killer", "role": "Support", "rating": 7.2},
-    {"nickname": "Pro100", "role": "Carry", "rating": 9.0},
-    {"nickname": "Noob", "role": "Mid", "rating": 6.0},
-    {"nickname": "GodLike", "role": "Carry", "rating": 7.8}
-]
-def get_average_rating(player_list, target_role):
-    total_rating = 0
-    count = 0
-    for player in player_list:
-        if player["role"] == target_role:
-            total_rating = total_rating + player["rating"]
+
+
+#players = [
+#    {"nickname": "Shadow", "role": "Carry", "rating": 8.5},
+##    {"nickname": "Killer", "role": "Support", "rating": 7.2},
+#    {"nickname": "Pro100", "role": "Carry", "rating": 9.0},
+#    {"nickname": "Noob", "role": "Mid", "rating": 6.0},
+#    {"nickname": "GodLike", "role": "Carry", "rating": 7.8}
+#]
+#def get_average_rating(player_list, target_role):
+#    total_rating = 0
+#    count = 0
+#    for player in player_list:
+#        if player["role"] == target_role:
+#            total_rating = total_rating + player["rating"]
             
-            count = count + 1
-    if count > 0:
-        return round(total_rating / count, 1)
-    else:
-        return "Игроков такой роли нет"
+#            count = count + 1
+#    if count > 0:
+#        return round(total_rating / count, 1)
+#    else:
+#        return "Игроков такой роли нет"
         
         
-print(get_average_rating(players, "Carry"))
-print(get_average_rating(players, "Support"))
-print(get_average_rating(players, "Tank"))
+#print(get_average_rating(players, "Carry"))
+#print(get_average_rating(players, "Support"))
+#print(get_average_rating(players, "Tank"))
 
 
-logs = [
-    {"ip": "192.168.1.1","status": "200", "time": 150 },
-    {"ip": "10.0.0.5", "status": "404", "time": 50},
-    {"ip": "192.168.1.2", "status": "200", "time": 200},
-    {"ip": "192.168.1.3", "status": "500", "time": 1000},
-    {"ip": "10.0.0.6", "status": "200", "time": 250}
-]
-def get_average_response_time(logs_list, target_status):
-    total_time = 0
-    count = 0
-    for log in logs_list:
-        if log["status"] == target_status:
-            total_time = total_time + log["time"]
-            count = count + 1
-    if count > 0:
-        return round(total_time / count, 1)
-    else:
-        return "Запросов с таким статусом не найденно"
+#logs = [
+#    {"ip": "192.168.1.1","status": "200", "time": 150 },
+#    {"ip": "10.0.0.5", "status": "404", "time": 50},
+#    {"ip": "192.168.1.2", "status": "200", "time": 200},
+#    {"ip": "192.168.1.3", "status": "500", "time": 1000},
+#    {"ip": "10.0.0.6", "status": "200", "time": 250}
+#]
+#def get_average_response_time(logs_list, target_status):
+#    total_time = 0
+#    count = 0
+#    for log in logs_list:
+#        if log["status"] == target_status:
+##           count = count + 1
+#    if count > 0:
+#        return round(total_time / count, 1)
+#    else:
+#        return "Запросов с таким статусом не найденно"
     
-print(get_average_response_time(logs, "200"))
-print(get_average_response_time(logs, "500"))
-print(get_average_response_time(logs, "403"))
+#print(get_average_response_time(logs, "200"))
+#print(get_average_response_time(logs, "500"))
+#print(get_average_response_time(logs, "403"))
 
-transaction = [
-    {"type": "deposit", "amount": 5000},
-    {"type": "withdrawal", "amount": 2000},
-    {"type": "deposit", "amount": 15000},
-    {"type": "transfer", "amount": 1000},
-    {"type": "withdrawal", "amount": 3000}
-]
-def get_average_transaction(transaction_list, target_type):
-    total_amount = 0
-    count = 0
-    for trans in transaction_list:
-        if trans["type"] == target_type:
-            total_amount = total_amount + trans["amount"]
-            count = count + 1
+#transaction = [
+#    {"type": "deposit", "amount": 5000},
+#    {"type": "withdrawal", "amount": 2000},
+##    {"type": "deposit", "amount": 15000},
+##    {"type": "transfer", "amount": 1000},
+#    {"type": "withdrawal", "amount": 3000}
+#]
+#def get_average_transaction(transaction_list, target_type):
+#    total_amount = 0
+#    count = 0
+#    for trans in transaction_list:
+#        if trans["type"] == target_type:
+##            total_amount = total_amount + trans["amount"]
+ #           count = count + 1
             
-    if count > 0:
-        return round(total_amount / count, 2)
-    else:
-        return "Транзакций с таким типом не найдено"
+  #  if count > 0:
+  #      return round(total_amount / count, 2)
+  #  else:
+  #      return "Транзакций с таким типом не найдено"
     
-print(get_average_transaction(transaction, "deposit"))
-print(get_average_transaction(transaction, "withdrawal"))
-print(get_average_transaction(transaction, "payment"))
+#print(get_average_transaction(transaction, "deposit"))
+#print(get_average_transaction(transaction, "withdrawal"))
+#print(get_average_transaction(transaction, "payment"))
 
 
 
-games = [
-    {"title": "Cyberpunk 2077", "genre": "RPG", "hours": 120},
-    {"title": "Counter-Strike", "genre": "Shooter", "hours": 500},
-    {"title": "The Witcher 3", "genre": "RPG", "hours": 200}, 
-    {"title": "Minecraft", "genre": "Sandbox", "hours": 300},
-    {"title": "Elden Ring", "genre": "RPG", "hours": 80}
-]
-def get_avarage_play(games_list,target_genre):
-    total_hours = 0
-    count = 0
-    for game in games_list:
-        if game["genre"] == target_genre:
-            total_hours = total_hours + game["hours"]
-            count = count + 1
+#games = [
+#    {"title": "Cyberpunk 2077", "genre": "RPG", "hours": 120},
+#    {"title": "Counter-Strike", "genre": "Shooter", "hours": 500},
+#    {"title": "The Witcher 3", "genre": "RPG", "hours": 200}, 
+#    {"title": "Minecraft", "genre": "Sandbox", "hours": 300},
+#    {"title": "Elden Ring", "genre": "RPG", "hours": 80}
+#]
+#def get_avarage_play(games_list,target_genre):
+#    total_hours = 0
+#    count = 0
+#    for game in games_list:
+#        if game["genre"] == target_genre:
+##            total_hours = total_hours + game["hours"]
+ #           count = count + 1
             
-    if count > 0:
-        return round(total_hours / count, 1)
-    else:
-        return "Игр такого жанра нет"
+  #  if count > 0:
+  #      return round(total_hours / count, 1)
+  #  else:
+  #      return "Игр такого жанра нет"
     
-print(get_avarage_play(games, "RPG"))
-print(get_avarage_play(games, "Shooter"))
-print(get_avarage_play(games, "Horror"))
+#print(get_avarage_play(games, "RPG"))
+#print(get_avarage_play(games, "Shooter"))
+#print(get_avarage_play(games, "Horror"))
 
 
 
 
-playlist5 = ["rock", "jazz", "pop", "rap", "blues"]
-playlist5.remove("rap")
-playlist5.append("Lo-Fi")
-print(playlist5)
-print(playlist5[-2::])
+#playlist5 = ["rock", "jazz", "pop", "rap", "blues"]
+#playlist5.remove("rap")
+#playlist5.append("Lo-Fi")
+#print(playlist5)
+#print(playlist5[-2::])
 
 
-user = {
-    "name": "иван", "age": 20
-}
-user["age"] = 21
-user["email"] = "ivan@mail.ru"
-print(user["name"], user["email"])
+#user = {
+#    "name": "иван", "age": 20
+#}
+#user["age"] = 21
+#user["email"] = "ivan@mail.ru"
+#print(user["name"], user["email"])
 
-def get_deposit_final(amount, rate = 5):
-    income = amount * rate / 100
-    total_amount = amount + income
-    return round(total_amount, 2)
-print(get_deposit_final(10000))    # Ставка по умолчанию 5%. Ожидается 10500.0
-print(get_deposit_final(10000, 10)) # Ставка 10%. Ожидается 11000.0
-
-
-def get_net_salary(gross_salary, tax_rate = 13):
-    tax_amount = gross_salary * tax_rate / 100
-    net_salary = gross_salary - tax_amount
-    return round(net_salary, 2)
-print(get_net_salary(50000))
-print(get_net_salary(50000, 15))
+#def get_deposit_final(amount, rate = 5):
+#    income = amount * rate / 100
+#    total_amount = amount + income
+#    return round(total_amount, 2)
+#print(get_deposit_final(10000))    # Ставка по умолчанию 5%. Ожидается 10500.0
+#print(get_deposit_final(10000, 10)) # Ставка 10%. Ожидается 11000.0
 
 
+#def get_net_salary(gross_salary, tax_rate = 13):
+#    tax_amount = gross_salary * tax_rate / 100
+#    net_salary = gross_salary - tax_amount
+#    return round(net_salary, 2)
+#print(get_net_salary(50000))
+#print(get_net_salary(50000, 15))
 
-def calculate_phone_bill(monthly_fee, gb_used,price_per_gb = 150):
+
+
+#def calculate_phone_bill(monthly_fee, gb_used,price_per_gb = 150):
     
-    dop = gb_used * price_per_gb
-    total_bill = monthly_fee + dop
-    return round(total_bill, 2)
-print(calculate_phone_bill(600, 2))
-print(calculate_phone_bill(600, 5, 100))
-print(calculate_phone_bill(600, 0))
+#    dop = gb_used * price_per_gb
+#    total_bill = monthly_fee + dop
+#    return round(total_bill, 2)
+#print(calculate_phone_bill(600, 2))
+#print(calculate_phone_bill(600, 5, 100))
+#print(calculate_phone_bill(600, 0))
 
 
-def calculate_taxi_fare(base_fare, distance_km, price_per_km = 40):
-    pay = distance_km * price_per_km
-    total_fare = base_fare + pay
-    return round(total_fare,  2)
-print(calculate_taxi_fare(150, 10))
+#def calculate_taxi_fare(base_fare, distance_km, price_per_km = 40):
+#    pay = distance_km * price_per_km
+#    total_fare = base_fare + pay
+#    return round(total_fare,  2)
+#print(calculate_taxi_fare(150, 10))
 #Ожидается: 550.0 (150 + (10 * 40))
 #Проехал 5 км, но тариф "Комфорт" (цена за км 80)
-print(calculate_taxi_fare(150, 5, 80))
+#print(calculate_taxi_fare(150, 5, 80))
 #Ожидается: 550.0 (150 + (5 * 80))
 #Просто сел в такси и передумал ехать (0 км)
-print(calculate_taxi_fare(150, 0))
+#print(calculate_taxi_fare(150, 0))
 #Ожидается: 150.0
 
 
-def calculate_print_cost(pages, price_per_pages = 5, setup_fee = 100):
-    all_pages = pages * price_per_pages
-    total = setup_fee + all_pages
-    return round(total, 2)
-print(calculate_print_cost(10))
+#def calculate_print_cost(pages, price_per_pages = 5, setup_fee = 100):
+#    all_pages = pages * price_per_pages
+#    total = setup_fee + all_pages
+#    return round(total, 2)
+#print(calculate_print_cost(10))
 #Ожидается: 150.0 (100 + (10 * 5))
 #Печатаем 20 страниц, но цветная печать (цена за страницу 15)
-print(calculate_print_cost(20, 15))
+#print(calculate_print_cost(20, 15))
 #Ожидается: 400.0 (100 + (20 * 15))
 #Нужно напечатать 5 страниц, цена за страницу 10, но без платы за запуск
-print(calculate_print_cost(5, 10, 0))
+#print(calculate_print_cost(5, 10, 0))
 #Ожидается: 50.0 (0 + (5 * 10)
 
-def calculate_car_rental(days, price_per_day = 2000, insurance_fee = 500):
-    all_days = days * price_per_day
-    total_price = all_days + insurance_fee
-    return round(total_price, 2)
-print(calculate_car_rental(3))
+#def calculate_car_rental(days, price_per_day = 2000, insurance_fee = 500):
+#    all_days = days * price_per_day
+#    total_price = all_days + insurance_fee
+#    return round(total_price, 2)
+#print(calculate_car_rental(3))
 #Ожидается: 6500.0 (3 * 2000 + 500)
 #Аренда на 5 дней, но взяли машину подешевле (цена за день 1500)
-print(calculate_car_rental(5, 1500))
+#print(calculate_car_rental(5, 1500))
 #Ожидается: 8000.0 (5 * 1500 + 500)
 #Аренда на 2 дня без страховки (страховка 0)
-print(calculate_car_rental(2, 2000, 0))
+#print(calculate_car_rental(2, 2000, 0))
 #Ожидается: 4000.0 (2 * 2000 + 0)
 
 
-def calculate_subscription(months, price_per_months = 500, connection_fee = 100 ):
-    all_months = months * price_per_months
-    total_pay = all_months + connection_fee
-    return round(total_pay, 2)
-print(calculate_subscription(3))
+#def calculate_subscription(months, price_per_months = 500, connection_fee = 100 ):
+#    all_months = months * price_per_months
+#    total_pay = all_months + connection_fee
+#    return round(total_pay, 2)
+#print(calculate_subscription(3))
 #Ожидается: 1600.0 (3 * 500 + 100)
 #Подписка на 12 месяцев, но тариф "Премиум" (цена 1000)
-print(calculate_subscription(12, 1000))
+#print(calculate_subscription(12, 1000))
 #Ожидается: 12100.0 (12 * 1000 + 100)
 #Подписка на 1 месяц, цена 500, но подключение бесплатное (0)
-print(calculate_subscription(1, 500, 0))
+#print(calculate_subscription(1, 500, 0))
 #Ожидается: 500.0 (1 * 500 + 0)
 
-import mymodule
+#import mymodule
 
-result = mymodule.greet("Артас")
-print(result)
-
-
-
-queue = ["иван", "мария", "петр"]
-queue.append("анна")
-queue.remove("иван")
-print(queue[-2::])
-print(queue)
-
-cart = {"яблоки": 3 , "бананы": 2, "молоко":1 } 
-cart["апельсины"] = 5
-cart["молоко"] = cart["молоко"] - 1
-for product, num in cart.items():
-    print(f"Товар: {product}, Количество: {num}")
-
-def get_discount_price(price, discount):
-    total_price1 = price - (price * discount / 100)
-    return round(total_price1, 2)
-print(get_discount_price(2000, 15))
+#result = mymodule.greet("Артас")
+#print(result)
 
 
 
-import math
-print(math.sqrt(25))
+#queue = ["иван", "мария", "петр"]
+#queue.append("анна")
+#queue.remove("иван")
+#print(queue[-2::])
+#print(queue)
+
+#cart = {"яблоки": 3 , "бананы": 2, "молоко":1 } 
+#cart["апельсины"] = 5
+#cart["молоко"] = cart["молоко"] - 1
+#for product, num in cart.items():
+#    print(f"Товар: {product}, Количество: {num}")
+
+#def get_discount_price(price, discount):
+#    total_price1 = price - (price * discount / 100)
+#    return round(total_price1, 2)
+#print(get_discount_price(2000, 15))
+
+
+
+#import math
+#print(math.sqrt(25))
 #импорт всего модуля, тут мы обраащаемся через точку имя_модуля.функция
 
-from math import sqrt
-print(sqrt(25)) 
+#from math import sqrt
+#print(sqrt(25)) 
 #импорт конкретной функции, тут мы вызываем функцию напрямую, без точки
 
-@bot.callback_query_handler(func= lambda call: True)
-def callcak_inline(call):
-    bot.answer_callback_query(call.id)
-    
-    if call.data == 'Pedicure':
-        inf = bot.send_message(call.info.chat.id, 'Отлично! Введите ваще имя:')
-        
-        bot.register_next_step_handler(inf, get_name )
-def get_name(info):
-    user_name = info.text()
-    inf = bot.send_message(info.chat.id, f"Отлично! {user_name}. Теперь введите ваш номер телефона:")
-    bot.register_next_step_handler(inf, get_phone, user_name)
+#@bot.callback_query_handler(func= lambda call: True)
+#def callcak_inline(call):
+#    bot.answer_callback_query(call.id)
+#    
+#    if call.data == 'Pedicure':
+#       inf = bot.send_message(call.info.chat.id, 'Отлично! Введите ваще имя:')
+#        
+#        bot.register_next_step_handler(inf, get_name )
+#def get_name(info):
+#    user_name = info.text()
+#    inf = bot.send_message(info.chat.id, f"Отлично! {user_name}. Теперь введите ваш номер телефона:")
+##    bot.register_next_step_handler(inf, get_phone, user_name)
 
-def get_phone(info):
-    user_phone = info.text()
-    bot.send_message(info.chat.id, "Теперь укажите дату записи, удобную вам:")
-    bot.register_next_step_handler(get_date, user_phone)
-    
-def get_date(info, user_name, user_phone):
-    user_date = info.text()
-    bot.send_message(info.chat.id, 'Отлично! Ожидайте. Скоро ваша заявка будет одобренна.')
-    
-    save_order[user_name, user_phone, user_date]
-    
-    admin_text = f' НОВАЯ ЗАЯВКА!!!\nИмя: {user_name}\n Номер телефона: {user_phone}\n Дата записи: {user_date}'
-    bot.send_message(ADMIN_ID, admin_text)
+#def get_phone(info):
+#    user_phone = info.text()
+#    bot.send_message(info.chat.id, "Теперь укажите дату записи, удобную вам:")
+#    bot.register_next_step_handler(get_date, user_phone)
+#    
+#def get_date(info, user_name, user_phone):
+#    user_date = info.text()
+#    bot.send_message(info.chat.id, 'Отлично! Ожидайте. Скоро ваша заявка будет одобренна.')
+#    
+#    save_order[user_name, user_phone, user_date]
+#    
+#    admin_text = f' НОВАЯ ЗАЯВКА!!!\nИмя: {user_name}\n Номер телефона: {user_phone}\n Дата записи: {user_date}'
+#    bot.send_message(ADMIN_ID, admin_text)
 
-@bot.callback_query_handler(func= lambda call: True)
-def callcak_inline(call):
-    bot.answer_callback_query(call.id)
-    
-    if call.data == 'Extension':
-        inf = bot.send_message(call.info.chat.id, 'Отлично! Введите ваще имя:')
-        
-        bot.register_next_step_handler(inf, get_name )
-def get_name(info):
-    user_name = info.text()
-    inf = bot.send_message(info.chat.id, f"Отлично! {user_name}. Теперь введите ваш номер телефона:")
-    bot.register_next_step_handler(inf, get_phone, user_name)
+#@bot.callback_query_handler(func= lambda call: True)
+#def callcak_inline(call):
+#    bot.answer_callback_query(call.id)
+#    
+#    if call.data == 'Extension':
+#        inf = bot.send_message(call.info.chat.id, 'Отлично! Введите ваще имя:')
+#        
+#        bot.register_next_step_handler(inf, get_name )
+#def get_name(info):
+#    user_name = info.text()
+#    inf = bot.send_message(info.chat.id, f"Отлично! {user_name}. Теперь введите ваш номер телефона:")
+#    bot.register_next_step_handler(inf, get_phone, user_name)
 
-def get_phone(info):
-    user_phone = info.text()
-    bot.send_message(info.chat.id, "Теперь укажите дату записи, удобную вам:")
-    bot.register_next_step_handler( get_date, user_phone)
+#def get_phone(info):
+#    user_phone = info.text()
+#    bot.send_message(info.chat.id, "Теперь укажите дату записи, удобную вам:")
+#    bot.register_next_step_handler( get_date, user_phone)
     
-def get_date(info, user_name, user_phone):
-    user_date = info.text()
-    bot.send_message(info.chat.id, 'Отлично! Ожидайте. Скоро ваша заявка будет одобренна.')
+#def get_date(info, user_name, user_phone):
+#    user_date = info.text()
+#    bot.send_message(info.chat.id, 'Отлично! Ожидайте. Скоро ваша заявка будет одобренна.')
     
-    save_order[user_name, user_phone, user_date]
+#    save_order[user_name, user_phone, user_date]
+#    
+#    admin_text = f' НОВАЯ ЗАЯВКА!!!\nИмя: {user_name}\n Номер телефона: {user_phone}\n Дата записи: {user_date}'
+#    bot.send_message(ADMIN_ID, admin_text)
     
-    admin_text = f' НОВАЯ ЗАЯВКА!!!\nИмя: {user_name}\n Номер телефона: {user_phone}\n Дата записи: {user_date}'
-    bot.send_message(ADMIN_ID, admin_text)
+#@bot.callback_query_handler(func= lambda call: True)
+#def callcak_inline(call):
+#    bot.answer_callback_query(call.id)
     
-@bot.callback_query_handler(func= lambda call: True)
-def callcak_inline(call):
-    bot.answer_callback_query(call.id)
+#    if call.data == 'Other':
+#        bot.send_message(call.info.chat.id, "Вы по какому вопросу?")
+
+
     
-    if call.data == 'Other':
-        bot.send_message(call.info.chat.id, "Вы по какому вопросу?")
+    
+    
+    
+    
+class User:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+        self.is_Human = True
+        if self.is_Human != True:
+            print(f'Пользователь {self.name} не человек!')
+user1 = User("Киррил", 18)
+print(user1.name)
+
+user2 = User("Максим", 20)
+print(user2.name, user2.age)
+
+user3 = User("Робот", 100)
+print(user3.age)
+user4 = User("Имя", 11)
+print(user4.name)
+print(user1, user2, user3, user4)
