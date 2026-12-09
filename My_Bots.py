@@ -2,7 +2,7 @@ import telebot
 import webbrowser
 from telebot import types
 import sqlite3
-bot = telebot.TeleBot("")
+bot = telebot.TeleBot("TBOЙ_TOKEH")
 
 @bot.message_handler(commands=['start'])
 def start(info):

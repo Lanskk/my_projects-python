@@ -1,7 +1,7 @@
 import telebot
 from telebot import types
 
-bot = telebot.TeleBot('')
+bot = telebot.TeleBot('TBOЙ_TOKEN')
 
 # Словарь с вопросами
 # Вопросы храним в виде списка словарей

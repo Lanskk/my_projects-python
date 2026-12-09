@@ -4,7 +4,7 @@ import json
 import os
 
 # ВСТАВЬ СВОЙ ТОКЕН
-bot = telebot.TeleBot('')
+bot = telebot.TeleBot('TBOЙ_TOKEH')
 # ВСТАВЬ СВОЙ ID
 ADMIN_ID = 316742982 
 

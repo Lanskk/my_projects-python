@@ -3,7 +3,7 @@ from telebot import types
 import os
 import json
 
-bot = telebot.TeleBot("")
+bot = telebot.TeleBot("TBOЙ_TOKEH")
 
 ADMIN_ID = 316742982
 

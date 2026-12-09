@@ -2,7 +2,7 @@ import telebot
 import requests
 import json
 
-bot = telebot.TeleBot("")
+bot = telebot.TeleBot("TBOЙ_TOKEН")
 API = "dd5555957fd6870a8968daccfa00aac5"
 
 @bot.message_handler(commands=['start'])
